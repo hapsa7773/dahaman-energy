@@ -1,3 +1,4 @@
+import Preloader from "./components/preloader";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         {/* Navbar lives here (once) so every page gets it automatically. */}
+            <Preloader/>
         <Navbar />
         {children}
         <Footer />
