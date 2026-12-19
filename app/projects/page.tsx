@@ -228,7 +228,11 @@ function ClientProjectCard({
         {project.image ? (
           <Image
             src={project.image}
-            alt={project.name}
+            alt={
+              project.imageCredit
+                ? `Representative solar installation photo for ${project.name}`
+                : project.name
+            }
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
             quality={82}
@@ -258,6 +262,23 @@ function ClientProjectCard({
         )}
 
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-neutral-900 to-transparent" />
+
+        {/* Representative-photo label + licence credit (stock photos only) */}
+        {project.image && project.imageCredit && (
+          <>
+            <span className="absolute left-5 top-5 rounded-full border border-white/10 bg-black/35 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-white/60 backdrop-blur-sm">
+              Representative photo
+            </span>
+            <a
+              href={project.imageCredit.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute bottom-2 right-4 max-w-[85%] truncate text-[10px] text-white/35 transition-colors duration-300 hover:text-white/70"
+            >
+              Photo: {project.imageCredit.author} · {project.imageCredit.license}
+            </a>
+          </>
+        )}
 
         {/* Number */}
         <div className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/20 text-xs text-white/45 backdrop-blur-sm">

@@ -18,5 +18,5 @@ export const aboutStats = [
   { end: 10, suffix: "+", label: "Years Experience" },
   { end: 10, suffix: "K+", label: "Happy Customers" },
   { end: 100, suffix: "", label: "Awards Winning" },
-  { end: 60, suffix: "", label: "Global Brands" },
+  { end: 60, suffix: "", label: "Brands" },
 ];

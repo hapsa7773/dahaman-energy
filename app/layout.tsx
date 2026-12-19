@@ -1,4 +1,8 @@
 import Preloader from "./components/preloader";
+import {
+  PRELOADER_GATE_SCRIPT,
+  PRELOADER_GATE_STYLE,
+} from "./components/preloaderGate";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -45,10 +49,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // The preloader gate script below may add a class before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Runs while the HTML is parsed, before React: decides whether this
+            document load should show the preloader (see preloader.tsx). */}
+        <style>{PRELOADER_GATE_STYLE}</style>
+        <script dangerouslySetInnerHTML={{ __html: PRELOADER_GATE_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
+        {/* Preloader stays at root level: mounted once per document load. */}
+        <Preloader />
         {/* Navbar lives here (once) so every page gets it automatically. */}
-            <Preloader/>
         <Navbar />
         {children}
         <Footer />

@@ -239,28 +239,7 @@ export default function Home() {
             })}
           </div>
         </div>
-
-        <style jsx>{`
-          .dahaman-brands-track {
-            animation: dahamanBrandsMarquee 34s linear infinite;
-            will-change: transform;
-          }
-
-          @keyframes dahamanBrandsMarquee {
-            from {
-              transform: translateX(0);
-            }
-            to {
-              transform: translateX(calc(-50% - 8px));
-            }
-          }
-
-          @media (prefers-reduced-motion: reduce) {
-            .dahaman-brands-track {
-              animation: none;
-            }
-          }
-        `}</style>
+        {/* Marquee animation: see .dahaman-brands-track in globals.css */}
       </section>
 
       {/* ==================== PARTNERS & SPONSORS ==================== */}
@@ -378,37 +357,7 @@ export default function Home() {
           </div>
         </Container>
 
-        <style jsx>{`
-          .dahaman-partners-track {
-            animation: dahamanPartnerMarquee 38s linear infinite;
-            will-change: transform;
-          }
-
-          .dahaman-partners-track:hover {
-            animation-play-state: paused;
-          }
-
-          @keyframes dahamanPartnerMarquee {
-            from {
-              transform: translateX(0);
-            }
-            to {
-              transform: translateX(calc(-50% - 10px));
-            }
-          }
-
-          @media (max-width: 767px) {
-            .dahaman-partners-track {
-              animation-duration: 30s;
-            }
-          }
-
-          @media (prefers-reduced-motion: reduce) {
-            .dahaman-partners-track {
-              animation: none;
-            }
-          }
-        `}</style>
+        {/* Marquee animation: see .dahaman-partners-track in globals.css */}
       </section>
     </main>
   );
