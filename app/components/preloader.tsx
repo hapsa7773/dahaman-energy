@@ -27,6 +27,8 @@ declare global {
   interface Window {
     /** Set by the preloader frame when it finishes (see finish() in the HTML). */
     __dahamanPreloaderDone?: boolean;
+    /** Set by the gate script in <head> (see preloaderGate.ts). */
+    __dahamanSkipPreloader?: boolean;
   }
 }
 
@@ -39,6 +41,14 @@ export default function Preloader() {
 
   useEffect(() => {
     if (!show) return;
+    // This document load came from back/forward or from another page of this
+    // site: the gate script already hid the frame, so just remove it.
+    if (window.__dahamanSkipPreloader) {
+      playedInThisDocument = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from a pre-hydration global
+      setShow(false);
+      return;
+    }
     let revealed = false;
     let removeTimer: number | undefined;
 
@@ -79,7 +89,10 @@ export default function Preloader() {
   return (
     <iframe
       src="/dhaman-preloader.html"
+      className="dh-preloader"
       title="Loading"
+      // The gate script may set src to about:blank before hydration.
+      suppressHydrationWarning
       style={{
         position: 'fixed', inset: 0, width: '100%', height: '100%', border: 0,
         zIndex: 9999, background: '#050505',

@@ -203,7 +203,7 @@ export default function Footer() {
         {/* BOTTOM BAR */}
         <div className="flex flex-col gap-4 border-t border-white/10 py-7 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-white/30">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © 2021 {site.name}. All Rights Reserved.
           </p>
 
           <div className="flex items-center gap-6">

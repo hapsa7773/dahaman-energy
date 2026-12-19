@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { aboutStats } from "@/lib/data/stats";
 import Container from "../components/ui/Container";
+import AboutCompanyIntro from "../components/AboutCompanyIntro";
 
 /* Border/padding for each stat cell so the 2x2 (tablet) and 1x4 (desktop)
    grids get correct dividing lines. Index matches aboutStats order. */
@@ -22,22 +23,25 @@ function CountUp({
   suffix?: string;
   duration?: number;
 }) {
-  const [count, setCount] = useState(0);
+  // Start at the final value so the server HTML (and any page that has not
+  // hydrated yet) shows the real numbers, never "0".
+  const [count, setCount] = useState(end);
   const ref = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
+    // Respect the user's "reduce motion" OS setting: keep the final value.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // JS is running: reset to 0 so the count-up animation plays when visible.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time reset after hydration
+    setCount(0);
+
     let frameId: number | null = null;
 
     const run = () => {
-      // Respect the user's "reduce motion" OS setting: show the final value.
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setCount(end);
-        return;
-      }
-
       const startTime = performance.now();
 
       const animate = (time: number) => {
@@ -86,6 +90,9 @@ export default function About() {
 
   return (
     <main className="bg-white text-neutral-900">
+
+      {/* NEW: company introduction, added before the original About content */}
+      <AboutCompanyIntro />
 
       <section
         id="about"

@@ -103,3 +103,70 @@ a {
 @utility page-top {
   padding-top: var(--nav-offset);
 }
+
+/* ==========================================================================
+   HOME: TRUSTED BRANDS MARQUEE
+   Lives here (not in a <style jsx> block) so it is part of the server-rendered
+   stylesheet and the logos move from first paint, even before hydration.
+   The track holds the logo list twice; one loop moves it by exactly one copy
+   (= 50% of the track, corrected for the track's 1rem side padding and half a
+   gap), so the end frame matches the start frame with no jump.
+   ========================================================================== */
+.dahaman-brands-track {
+  --brands-loop-correction: 0.5rem; /* 1rem padding - gap-4 (1rem) / 2 */
+  animation: dahamanBrandsMarquee 34s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 48rem) {
+  .dahaman-brands-track {
+    --brands-loop-correction: 0.375rem; /* 1rem padding - gap-5 (1.25rem) / 2 */
+  }
+}
+
+@keyframes dahamanBrandsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% + var(--brands-loop-correction)));
+  }
+}
+
+/* ==========================================================================
+   HOME: PARTNERS & SPONSORS MARQUEE
+   Same approach as the brands marquee above (global CSS, so it runs from
+   first paint). The track holds the partner list twice and has no side
+   padding, so one loop moves it by 50% of the track plus half a gap.
+   ========================================================================== */
+.dahaman-partners-track {
+  --partners-loop-correction: 0.625rem; /* gap-5 (1.25rem) / 2 */
+  animation: dahamanPartnerMarquee 30s linear infinite;
+  will-change: transform;
+}
+
+.dahaman-partners-track:hover {
+  animation-play-state: paused;
+}
+
+@media (min-width: 48rem) {
+  .dahaman-partners-track {
+    --partners-loop-correction: 0.875rem; /* gap-7 (1.75rem) / 2 */
+    animation-duration: 38s;
+  }
+}
+
+@keyframes dahamanPartnerMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - var(--partners-loop-correction)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dahaman-partners-track {
+    animation: none;
+  }
+}
