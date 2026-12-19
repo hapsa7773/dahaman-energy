@@ -46,3 +46,41 @@ export const projects: Project[] = [
     featured: false,
   },
 ];
+
+/**
+ * Client projects shown in the "Client Projects" grid on /projects.
+ * Names and capacities are exactly as supplied by the business: do not edit
+ * or add details without confirmation.
+ *
+ * Images: client photos will be supplied later. Until then `image` is left
+ * out and the card shows a branded placeholder. To add a photo, put it in
+ * public/projects/clients/ and set e.g. image: "/projects/clients/l-and-t.jpg".
+ * Cards use a 4:3 frame, so landscape photos fit best.
+ */
+export type ClientProject = {
+  name: string;
+  /** Installed capacity, e.g. "40 kW". Omit when not applicable. */
+  capacity?: string;
+  /** Shown instead of a capacity when there is none (e.g. a partnership). */
+  note?: string;
+  /** Path under /public. Optional until real photos are available. */
+  image?: string;
+};
+
+export const clientProjects: ClientProject[] = [
+  { name: "M. G COLLEGE OF PHARMACEUTICAL SCIENCE", capacity: "40 kW" },
+  { name: "JAIPUR COLLEGE OF PHARMACY", capacity: "35 kW" },
+  { name: "JAIPUR ENGINEERING COLLEGE", capacity: "30 kW" },
+  { name: "MAHATAM GANDHI COLLEGE OF ENGINEERING", capacity: "60 kW" },
+  { name: "L&T", capacity: "166 kW" },
+  { name: "ORIANA POWER", note: "Partners & Sponsorship" },
+  { name: "NSSO", capacity: "40 kW" },
+  { name: "GOVT MEDICAL COLLEGE, CHITTORGARH", capacity: "405 kW" },
+  { name: "SAWARIYA HOSPITAL, CHITTORGARH", capacity: "292 kW" },
+  { name: "MAHILA HOSPITAL, JHALWAR", capacity: "204 kW" },
+  { name: "NAGAUR AGRO SPICES", capacity: "152 kW" },
+  { name: "GAJENRA AGRO SPICES, MERTA CITY", capacity: "125 kW" },
+  { name: "SAWARIYA AGRO, CHURU", capacity: "200 kW" },
+  { name: "SATGURU KRIPA COLD STORAGE, NAGAUR", capacity: "110 kW" },
+  { name: "GURUKRIPA ICE FACTORY, DAUSA", capacity: "110 kW" },
+];
